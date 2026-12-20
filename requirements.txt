@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+python-dotenv
+psycopg[binary]
+pgvector
+pytest
+requests
+pdfplumber

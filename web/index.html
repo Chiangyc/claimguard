@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimGuard｜廣告文案合規檢查</title>
+<style>
+  :root {
+    --ink:#0f172a; --body:#334155; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc;
+    --brand:#4f46e5; --brand-dark:#4338ca; --brand-soft:#eef2ff;
+    --high:#dc2626; --high-soft:#fef2f2; --mid:#d97706; --mid-soft:#fffbeb; --low:#16a34a; --low-soft:#f0fdf4;
+    --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; color:var(--body); background:linear-gradient(180deg,#f5f7ff 0,#fff 420px); line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--ink); font-size:18px; letter-spacing:.2px; }
+  .logo svg { width:30px; height:30px; }
+
+  .hero { text-align:center; padding:48px 0 28px; }
+  .hero h1 { margin:0; font-size:40px; line-height:1.25; color:var(--ink); letter-spacing:.5px; }
+  .hero h1 span { color:var(--brand); }
+  .hero p { margin:14px auto 0; max-width:620px; font-size:17px; color:var(--muted); }
+  .chips { display:flex; justify-content:center; gap:8px; margin-top:18px; flex-wrap:wrap; }
+  .chips span { font-size:13px; padding:4px 12px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--body); }
+
+  .panel { background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+  .editor { padding:20px; margin-bottom:40px; }
+  textarea { width:100%; min-height:150px; border:0; outline:0; resize:vertical; font:inherit; font-size:16px; color:var(--ink); background:transparent; }
+  textarea::placeholder { color:#94a3b8; }
+  .editor-foot { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:14px; margin-top:6px; gap:12px; }
+  .count { font-size:13px; color:var(--muted); }
+  .actions { display:flex; gap:8px; }
+  button { font:inherit; border:0; cursor:pointer; border-radius:10px; transition:.15s; }
+  .btn { background:var(--brand); color:#fff; padding:11px 26px; font-weight:600; font-size:15px; }
+  .btn:hover { background:var(--brand-dark); }
+  .btn:disabled { background:#a5b4fc; cursor:not-allowed; }
+  .ghost { background:transparent; color:var(--muted); padding:11px 14px; }
+  .ghost:hover { color:var(--ink); background:var(--soft); }
+
+  .loading { display:none; padding:40px 24px; text-align:center; margin-bottom:40px; }
+  .loading.on { display:block; }
+  .steps { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:20px; }
+  .step { font-size:14px; padding:6px 14px; border-radius:999px; background:var(--soft); color:#94a3b8; transition:.3s; }
+  .step.active { background:var(--brand-soft); color:var(--brand); font-weight:600; }
+  .step.done { color:var(--low); }
+  .spinner { width:36px; height:36px; margin:0 auto; border:3px solid var(--brand-soft); border-top-color:var(--brand); border-radius:50%; animation:spin 1s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  #result { display:none; padding-bottom:64px; }
+  #result.on { display:block; animation:fade .4s ease; }
+  @keyframes fade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+  .summary { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:16px; margin-bottom:16px; }
+  .stat { padding:20px 22px; }
+  .stat .label { font-size:13px; color:var(--muted); }
+  .stat .value { font-size:28px; font-weight:700; color:var(--ink); margin-top:2px; }
+  .level { display:flex; align-items:center; gap:14px; }
+  .level .pill { font-size:14px; font-weight:700; padding:4px 12px; border-radius:999px; }
+  .meter { height:8px; border-radius:99px; background:var(--soft); margin-top:12px; overflow:hidden; }
+  .meter div { height:100%; border-radius:99px; transition:width .8s ease; }
+  .note { font-size:12px; color:#94a3b8; margin-top:8px; }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+  .card { padding:22px; }
+  .card h2 { margin:0 0 14px; font-size:16px; color:var(--ink); display:flex; align-items:center; justify-content:space-between; }
+  .sticky { position:sticky; top:16px; }
+  .original { font-size:16px; line-height:2; white-space:pre-wrap; color:var(--ink); }
+  mark { background:var(--high-soft); color:var(--high); border-bottom:2px solid var(--high); border-radius:3px; padding:1px 2px; cursor:pointer; }
+  mark:hover, mark.focus { background:#fee2e2; }
+
+  .finding { padding:16px 0; border-top:1px solid var(--line); scroll-margin-top:16px; transition:background .3s; }
+  .finding:first-of-type { border-top:0; padding-top:0; }
+  .finding.flash { background:var(--brand-soft); border-radius:10px; }
+  .f-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .word { font-weight:700; color:var(--ink); font-size:16px; }
+  .tag { font-size:12px; padding:2px 10px; border-radius:999px; background:var(--high-soft); color:var(--high); font-weight:600; }
+  .reason { margin:6px 0 8px; font-size:15px; }
+  .refs { display:flex; flex-wrap:wrap; gap:6px; }
+  .ref { font-size:12px; padding:3px 10px; border-radius:8px; background:var(--soft); border:1px solid var(--line); color:var(--body); }
+  .ref a { color:var(--brand); text-decoration:none; }
+  .ref a:hover { text-decoration:underline; }
+
+  .rewrite { margin-top:16px; padding:24px; border:1px solid #bbf7d0; background:linear-gradient(180deg,var(--low-soft),#fff); }
+  .rewrite h2 { margin:0 0 14px; font-size:16px; color:var(--ink); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .rewrite-text { font-size:17px; line-height:1.9; color:var(--ink); white-space:pre-wrap; }
+  .ok { font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; background:#dcfce7; color:var(--low); }
+  .warn { font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; background:var(--mid-soft); color:var(--mid); }
+  .copy { background:#fff; border:1px solid var(--line); color:var(--body); padding:6px 14px; font-size:13px; font-weight:500; }
+  .copy:hover { border-color:var(--brand); color:var(--brand); }
+
+  .clean { padding:48px 24px; text-align:center; }
+  .clean .icon { width:56px; height:56px; border-radius:50%; background:var(--low-soft); color:var(--low); display:grid; place-items:center; margin:0 auto 12px; font-size:28px; }
+  .clean h2 { margin:0; color:var(--ink); }
+  .clean p { color:var(--muted); margin:6px 0 0; }
+
+  .error { padding:18px 22px; border-color:#fecaca; background:var(--high-soft); color:var(--high); margin-bottom:40px; display:none; }
+  .error.on { display:block; }
+
+  footer { border-top:1px solid var(--line); padding:24px 0 40px; font-size:13px; color:#94a3b8; text-align:center; }
+
+  @media (max-width:760px) {
+    .hero h1 { font-size:30px; }
+    .summary, .grid { grid-template-columns:1fr; }
+    .sticky { position:static; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7-4.7 12.3-11 14-6.3-1.7-11-7-11-14V7l11-4z" fill="#4f46e5"/><path d="M11 16.2l3.4 3.3L21.5 12" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ClaimGuard
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>廣告上線前，<span>先檢查違規宣稱</span></h1>
+    <p>貼上文案，標出可能違法的功效宣稱，附上法條與裁罰案例作為依據，並提供合規改寫。</p>
+    <div class="chips"><span>食品</span><span>化粧品</span><span>藥品</span><span>醫療器材</span></div>
+  </section>
+
+  <div class="panel editor">
+    <textarea id="input" maxlength="2000" placeholder="在這裡貼上廣告文案…"></textarea>
+    <div class="editor-foot">
+      <span class="count" id="count">0 / 2000</span>
+      <div class="actions">
+        <button class="ghost" id="clear">清除</button>
+        <button class="btn" id="run" disabled>開始檢查</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel loading" id="loading">
+    <div class="spinner"></div>
+    <div class="steps">
+      <span class="step">判斷違規宣稱</span><span class="step">檢索法條與案例</span><span class="step">分析違規原因</span><span class="step">產生合規改寫</span>
+    </div>
+  </div>
+
+  <div class="panel error" id="error"></div>
+  <section id="result"></section>
+</div>
+
+<footer>ClaimGuard　檢查結果僅供參考，不構成法律意見。</footer>
+
+<script src="config.js"></script>
+<script>
+const API = (window.CLAIMGUARD_API || "").replace(/\/$/, "");
+fetch(`${API}/health`).catch(() => {});  // 先喚醒後端（免費主機閒置後會休眠）
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const article = a => /^\d+$/.test(a) ? `第 ${a} 條` : a;
+
+$("input").addEventListener("input", () => {
+  const n = $("input").value.length;
+  $("count").textContent = `${n} / 2000`;
+  $("run").disabled = !$("input").value.trim();
+});
+$("clear").onclick = () => { $("input").value = ""; $("input").dispatchEvent(new Event("input")); $("result").className = ""; $("error").className = "panel error"; };
+
+let timer;
+function startLoading() {
+  const steps = [...document.querySelectorAll(".step")];
+  let i = 0;
+  steps.forEach(s => s.className = "step");
+  steps[0].classList.add("active");
+  $("loading").classList.add("on");
+  timer = setInterval(() => {
+    if (i < steps.length - 1) { steps[i].className = "step done"; steps[++i].classList.add("active"); }
+  }, 9000);
+}
+function stopLoading() { clearInterval(timer); $("loading").classList.remove("on"); }
+
+function level(risk) {
+  if (risk >= 0.6) return { name:"高風險", color:"var(--high)", soft:"var(--high-soft)" };
+  if (risk >= 0.3) return { name:"中風險", color:"var(--mid)", soft:"var(--mid-soft)" };
+  return { name:"低風險", color:"var(--low)", soft:"var(--low-soft)" };
+}
+
+function render(text, r) {
+  // 同一觸發詞只列一次，標籤合併
+  const groups = new Map();
+  for (const h of r.highlights) {
+    const f = h.finding;
+    const g = groups.get(f.trigger_word) || { word:f.trigger_word, items:[] };
+    if (!g.items.some(x => x.tag === f.tag)) g.items.push(f);
+    groups.set(f.trigger_word, g);
+  }
+  const list = [...groups.values()];
+  const idOf = w => "f" + list.findIndex(g => g.word === w);
+  const cases = {};
+  for (const e of r.evidence) for (const c of e.cases) cases[c.case_id] = c;
+
+  if (!list.length) {
+    $("result").innerHTML = `<div class="panel clean"><div class="icon">✓</div><h2>沒有發現違規宣稱</h2><p>產業判斷：${esc(r.industry)}。仍建議發布前由專人再次確認。</p></div>`;
+    $("result").className = "on";
+    return;
+  }
+
+  // 原文標示
+  // 重疊的區段合併成一段標示
+  const spans = [...r.highlights].sort((a, b) => a.start - b.start || b.end - a.end)
+    .reduce((acc, h) => {
+      const last = acc[acc.length - 1];
+      if (last && h.start < last.end) last.end = Math.max(last.end, h.end);
+      else acc.push({ start:h.start, end:h.end, word:h.finding.trigger_word });
+      return acc;
+    }, []);
+  let marked = "", pos = 0;
+  for (const sp of spans) {
+    marked += esc(text.slice(pos, sp.start)) + `<mark data-target="${idOf(sp.word)}">${esc(text.slice(sp.start, sp.end))}</mark>`;
+    pos = sp.end;
+  }
+  marked += esc(text.slice(pos));
+
+  const lv = level(r.risk);
+  const findingsHtml = list.map((g, i) => {
+    const laws = [...new Map(g.items.flatMap(f => f.law_refs).map(l => [l.law_name + l.article, l])).values()];
+    const caseIds = [...new Set(g.items.flatMap(f => f.case_ids))];
+    return `<div class="finding" id="f${i}">
+      <div class="f-head"><span class="word">「${esc(g.word)}」</span>${g.items.map(f => `<span class="tag">${esc(f.tag)}</span>`).join("")}</div>
+      ${g.items.map(f => `<p class="reason">${esc(f.reason)}</p>`).join("")}
+      <div class="refs">
+        ${laws.map(l => `<span class="ref">${esc(l.law_name)} ${esc(article(l.article))}</span>`).join("")}
+        ${caseIds.map(id => cases[id]).filter(Boolean).map(c => `<span class="ref">裁罰案例：${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.product_name.slice(0, 18))}</a>` : esc(c.product_name.slice(0, 18))}</span>`).join("")}
+      </div></div>`;
+  }).join("");
+
+  const w = r.rewrite;
+  const rewriteHtml = w && w.text ? `
+    <div class="panel rewrite">
+      <h2><span>合規改寫建議 ${w.passed ? '<span class="ok">已通過檢查</span>' : '<span class="warn">建議人工確認</span>'}</span>
+        <button class="copy" id="copy">複製</button></h2>
+      <div class="rewrite-text" id="rewriteText">${esc(w.text)}</div>
+    </div>` : "";
+
+  $("result").innerHTML = `
+    <div class="summary">
+      <div class="panel stat">
+        <div class="label">整體風險</div>
+        <div class="level"><div class="value">${r.risk.toFixed(2)}</div><span class="pill" style="color:${lv.color};background:${lv.soft}">${lv.name}</span></div>
+        <div class="meter"><div style="width:0;background:${lv.color}" id="meter"></div></div>
+      </div>
+      <div class="panel stat"><div class="label">產業</div><div class="value">${esc(r.industry)}</div></div>
+      <div class="panel stat"><div class="label">違規字詞</div><div class="value">${list.length} 處</div></div>
+    </div>
+    <div class="grid">
+      <div class="panel card sticky"><h2>原文</h2><div class="original">${marked}</div></div>
+      <div class="panel card"><h2>違規說明</h2>${findingsHtml}</div>
+    </div>
+    ${rewriteHtml}`;
+  $("result").className = "on";
+  requestAnimationFrame(() => $("meter").style.width = `${Math.max(r.risk * 100, 3)}%`);
+
+  document.querySelectorAll("mark").forEach(m => m.onclick = () => {
+    const el = $(m.dataset.target);
+    el.scrollIntoView({ block:"center" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200);
+  });
+  if ($("copy")) $("copy").onclick = async () => {
+    await navigator.clipboard.writeText($("rewriteText").textContent);
+    $("copy").textContent = "已複製"; setTimeout(() => $("copy").textContent = "複製", 1500);
+  };
+}
+
+$("run").onclick = async () => {
+  const text = $("input").value.trim();
+  if (!text) return;
+  $("run").disabled = true;
+  $("result").className = ""; $("error").className = "panel error";
+  startLoading();
+  try {
+    const res = await fetch(`${API}/api/review`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ text }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "檢查失敗，請稍後再試");
+    stopLoading();
+    render(text, data);
+    $("result").scrollIntoView({ block:"start" });
+  } catch (e) {
+    stopLoading();
+    $("error").textContent = e instanceof TypeError ? "無法連線到伺服器，請稍後再試" : (e.message || "檢查失敗，請稍後再試");
+    $("error").className = "panel error on";
+  } finally { $("run").disabled = false; }
+};
+</script>
+</body>
+</html>

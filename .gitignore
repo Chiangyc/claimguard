@@ -1,0 +1,25 @@
+# 金鑰與環境
+.env
+.env.*
+!.env.example
+gcp_credentials.json
+*credentials*.json
+.claude/
+.venv/
+venv/
+
+# 原始資料不進 git（只放處理腳本）
+data/raw/
+data/cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 系統
+.DS_Store
+.vscode/
+
+# 舊的提案網頁
+lawpatrol-proposal.html

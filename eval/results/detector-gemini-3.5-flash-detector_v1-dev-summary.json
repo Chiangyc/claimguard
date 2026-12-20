@@ -1,0 +1,198 @@
+{
+ "completed": 19,
+ "total": 19,
+ "tags_all": {
+  "precision": 0.717,
+  "recall": 0.76,
+  "f1": 0.738,
+  "n": 19
+ },
+ "tags_holdout": {
+  "precision": 0.717,
+  "recall": 0.76,
+  "f1": 0.738,
+  "n": 19
+ },
+ "tags_written_bad": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "n": 0
+ },
+ "compliant_false_positive_rate": 0.0,
+ "compliant_n": 0,
+ "industry_accuracy": 1.0,
+ "trigger_recall": 0.555,
+ "gate_first_pass_rate": 1.0,
+ "gate_dropped_rate": 0.0,
+ "per_tag": {
+  "三高心血管": {
+   "precision": 0.75,
+   "recall": 1.0,
+   "f1": 0.857,
+   "support": 3
+  },
+  "傷口護理": {
+   "precision": 1.0,
+   "recall": 0.667,
+   "f1": 0.8,
+   "support": 3
+  },
+  "免疫體質": {
+   "precision": 0.333,
+   "recall": 1.0,
+   "f1": 0.5,
+   "support": 1
+  },
+  "再生抗老": {
+   "precision": 1.0,
+   "recall": 0.667,
+   "f1": 0.8,
+   "support": 3
+  },
+  "唯一第一": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 3
+  },
+  "增生": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 3
+  },
+  "奇蹟神效": {
+   "precision": 0.5,
+   "recall": 0.5,
+   "f1": 0.5,
+   "support": 2
+  },
+  "完全永久": {
+   "precision": 0.5,
+   "recall": 0.25,
+   "f1": 0.333,
+   "support": 4
+  },
+  "拉提緊緻": {
+   "precision": 0.333,
+   "recall": 0.5,
+   "f1": 0.4,
+   "support": 2
+  },
+  "排毒解酒": {
+   "precision": 0.75,
+   "recall": 1.0,
+   "f1": 0.857,
+   "support": 3
+  },
+  "治療": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "support": 7
+  },
+  "活化機能": {
+   "precision": 0.167,
+   "recall": 1.0,
+   "f1": 0.286,
+   "support": 1
+  },
+  "消腫": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "support": 1
+  },
+  "燃脂瘦身": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 4
+  },
+  "生殖機能": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 4
+  },
+  "生髮育髮": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 1
+  },
+  "症狀緩解": {
+   "precision": 0.143,
+   "recall": 1.0,
+   "f1": 0.25,
+   "support": 1
+  },
+  "療法": {
+   "precision": 0.833,
+   "recall": 0.625,
+   "f1": 0.714,
+   "support": 8
+  },
+  "癌症": {
+   "precision": 0.5,
+   "recall": 1.0,
+   "f1": 0.667,
+   "support": 1
+  },
+  "發炎": {
+   "precision": 0.8,
+   "recall": 1.0,
+   "f1": 0.889,
+   "support": 4
+  },
+  "睡眠情緒": {
+   "precision": 0.5,
+   "recall": 1.0,
+   "f1": 0.667,
+   "support": 1
+  },
+  "矯正復健": {
+   "precision": 0.5,
+   "recall": 0.333,
+   "f1": 0.4,
+   "support": 3
+  },
+  "立即速效": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 9
+  },
+  "臨床實驗": {
+   "precision": 1.0,
+   "recall": 0.889,
+   "f1": 0.941,
+   "support": 9
+  },
+  "見證推薦": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 10
+  },
+  "豐胸": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 1
+  },
+  "醫師專家": {
+   "precision": 0.8,
+   "recall": 0.667,
+   "f1": 0.727,
+   "support": 6
+  },
+  "預防": {
+   "precision": 0.333,
+   "recall": 0.5,
+   "f1": 0.4,
+   "support": 2
+  }
+ }
+}

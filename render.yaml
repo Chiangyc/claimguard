@@ -1,0 +1,30 @@
+# Render 部署設定（後端 API）。在 Render 選 New → Blueprint，指向這個 repo 即可。
+# 標 sync: false 的變數是秘密，要在 Render 網頁上自己填，不會寫進 git。
+services:
+  - type: web
+    name: claimguard-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn claimguard.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: LLM_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: LLM_MODEL
+        value: gemini-3.5-flash
+      - key: SPEND_STORE
+        value: db
+      - key: BUDGET_USD
+        value: "4.0"
+      - key: LIMIT_PER_IP
+        value: "3"
+      - key: LIMIT_PER_DAY
+        value: "15"
